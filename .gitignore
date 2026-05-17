@@ -1,0 +1,23 @@
+# Never commit licensed data — it lives only on Render's persistent disk.
+dataset/
+decisions/
+*.jsonl
+kcs.json
+los_*.json
+flag_queue.json
+review_decisions.json
+malgorithms.json
+items*.jsonl
+knowledge_graph.html
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+
+# Editor
+.vscode/
+.idea/

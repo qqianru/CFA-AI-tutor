@@ -1,0 +1,29 @@
+# Render IaC: web service + persistent disk for the Phase 26e panel review server.
+# Auto-detected when this file lives at the root of the connected GitHub repo.
+# Fill in REVIEW_PASSWORD and ADMIN_PASSWORD in the Render dashboard after first deploy.
+
+services:
+  - type: web
+    name: cfa-panel-review
+    runtime: python
+    plan: starter           # required for persistent disks
+    region: oregon          # change if you prefer another region
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    autoDeploy: true
+    disk:
+      name: panel-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATA_DIR
+        value: /var/data/dataset
+      - key: DECISIONS_DIR
+        value: /var/data/decisions
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: REVIEW_PASSWORD
+        sync: false         # set in dashboard, not in source
+      - key: ADMIN_PASSWORD
+        sync: false
